@@ -1,0 +1,16 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Klient: {{ client.name }}</title></head>
+<body>
+  <h1>{{ client.name }}</h1>
+  <p><strong>Saldo:</strong> {{ client.account_balance }} PLN</p>
+
+  <h3>Akcje</h3>
+  <p>
+    <a href="{% url 'client_deposit' client.pk %}">Wpłata</a> |
+    <a href="{% url 'client_withdraw' client.pk %}">Wypłata</a> |
+    <a href="{% url 'client_transactions' client.pk %}">Historia transakcji</a> |
+    <a href="{% url 'client_statement' client.pk %}">Wyciąg</a> |
+    <a href="{% url 'client_delete' client.pk %}">Usuń klienta</a>
+  </p>

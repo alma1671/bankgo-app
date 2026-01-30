@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Lista klientów</title></head>
+<body>
+  <h1>Lista klientów</h1>
+
+  <p><a href="{% url 'client_add' %}">Dodaj nowego klienta</a> | <a href="{% url 'index' %}">Strona główna</a></p>
+
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Nazwa</th><th>Saldo</th><th>Akcje</th></tr>
+    {% for client in clients %}
+      <tr>
+        <td>{{ client.id }}</td>
+        <td><a href="{% url 'client_detail' client.pk %}">{{ client.name }}</a></td>
+        <td>{{ client.account_balance }} PLN</td>
+        <td>
+          <a href="{% url 'client_deposit' client.pk %}">Wpłata</a> |
+          <a href="{% url 'client_withdraw' client.pk %}">Wypłata</a> |
+          <a href="{% url 'client_transactions' client.pk %}">Historia</a> |
+          <a href="{% url 'client_statement' client.pk %}">Wyciąg</a> |
+          <a href="{% url 'client_delete' client.pk %}">Usuń</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">Brak klientów.</td></tr>
+    {% endfor %}
+  </table>
+
+  {% if messages %}
+  <ul>{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+</body>
+</html>

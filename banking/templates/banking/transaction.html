@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+  <title>{% if mode == 'deposit' %}Wpłata{% else %}Wypłata{% endif %}</title>
+</head>
+<body>
+  <h1>{% if mode == 'deposit' %}Wpłata{% else %}Wypłata{% endif %} – {{ client.name }}</h1>
+  <p><strong>Aktualne saldo:</strong> {{ client.account_balance }} PLN</p>
+
+  {% if messages %}
+  <ul>{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% if mode == 'deposit' %}Wykonaj wpłatę{% else %}Wykonaj wypłatę{% endif %}</button>
+  </form>
+
+  <p><a href="{% url 'client_detail' client.pk %}">Powrót</a></p>
+</body>
+</html>

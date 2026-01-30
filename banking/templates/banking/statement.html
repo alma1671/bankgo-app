@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Wyciąg – {{ client.name }}</title></head>
+<body>
+  <h1>Wyciąg transakcji – {{ client.name }}</h1>
+
+  <p><strong>Bieżące saldo:</strong> {{ current_balance }} PLN</p>
+  <p><strong>Suma wpłat:</strong> {{ total_deposits }} PLN</p>
+  <p><strong>Suma wypłat:</strong> {{ total_withdraws }} PLN</p>
+
+  <h2>Wszystkie transakcje</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>Data</th><th>Typ</th><th>Kwota</th></tr>
+    {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.date }}</td>
+        <td>{{ tx.transaction_type }}</td>
+        <td>{{ tx.amount }} PLN</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">Brak transakcji.</td></tr>
+    {% endfor %}
+  </table>
+
+  <p>
+    <a href="{% url 'client_detail' client.pk %}">Powrót do klienta</a> |
+    <a href="{% url 'client_list' %}">Lista klientów</a>
+  </p>
+</body>
+</html>

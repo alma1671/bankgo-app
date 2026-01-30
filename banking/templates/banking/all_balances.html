@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Raport sald klientów</title></head>
+<body>
+  <h1>Raport sald klientów</h1>
+
+  <p><strong>Łączne saldo:</strong> {{ total_balance }} PLN</p>
+
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Nazwa</th><th>Saldo</th></tr>
+    {% for c in clients %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.account_balance }} PLN</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">Brak klientów.</td></tr>
+    {% endfor %}
+  </table>
+
+  <p>
+    <a href="{% url 'client_list' %}">Lista klientów</a> |
+    <a href="{% url 'index' %}">Strona główna</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Banking System</title></head>
+<body>
+  <h1>Banking System</h1>
+  <p>Liczba klientów: {{ clients_count }}</p>
+  <p>Łączne saldo: {{ total_balance }} PLN</p>
+
+  <p><a href="{% url 'client_list' %}">Lista klientów</a></p>
+  <p><a href="{% url 'all_balances' %}">Raport sald klientów</a></p>
+
+  {% if messages %}
+  <ul>{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+</body>
+</html>
